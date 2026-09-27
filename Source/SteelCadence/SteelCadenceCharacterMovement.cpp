@@ -57,4 +57,13 @@ void USteelCadenceCharacterMovement::PhysDash(float deltaTime, int32 Iterations)
 	//   2. When it reaches zero, SetMovementMode(MOVE_Walking) and return
 	//   3. Set Velocity = DashDirection * DashImpulse
 	//   4. Move with SafeMoveUpdatedComponent(...) and handle the hit result
+	
+	DashTimeRemaining -= deltaTime;
+
+	if (DashTimeRemaining <= 0.f)
+	{
+		SetMovementMode(MOVE_Walking);
+		return;
+	}
+	
 }
