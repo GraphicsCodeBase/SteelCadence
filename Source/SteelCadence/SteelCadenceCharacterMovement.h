@@ -25,7 +25,7 @@ class STEELCADENCE_API USteelCadenceCharacterMovement : public UCharacterMovemen
 	GENERATED_BODY()
 public:
 	UPROPERTY(EditDefaultsOnly, Category = "Dash")
-	float DashImpulse = 1500.f;
+	float DashSpeed = 1500.f;
 
 	UPROPERTY(EditDefaultsOnly, Category = "Dash")
 	float DashDuration = 0.2f;

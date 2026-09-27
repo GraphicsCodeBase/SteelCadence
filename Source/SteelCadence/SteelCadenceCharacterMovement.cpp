@@ -52,12 +52,6 @@ void USteelCadenceCharacterMovement::PhysCustom(float deltaTime, int32 Iteration
 
 void USteelCadenceCharacterMovement::PhysDash(float deltaTime, int32 Iterations)
 {
-	// TODO:
-	//   1. Count DashTimeRemaining down by deltaTime
-	//   2. When it reaches zero, SetMovementMode(MOVE_Walking) and return
-	//   3. Set Velocity = DashDirection * DashImpulse
-	//   4. Move with SafeMoveUpdatedComponent(...) and handle the hit result
-	
 	DashTimeRemaining -= deltaTime;
 
 	if (DashTimeRemaining <= 0.f)
@@ -65,5 +59,15 @@ void USteelCadenceCharacterMovement::PhysDash(float deltaTime, int32 Iterations)
 		SetMovementMode(MOVE_Walking);
 		return;
 	}
-	
+	Velocity = DashDirection * DashSpeed;
+	const FVector Delta = Velocity * deltaTime;
+	FHitResult Hit(1.f);
+	SafeMoveUpdatedComponent(Delta, UpdatedComponent->GetComponentQuat(), true, Hit);
+
+	if (Hit.IsValidBlockingHit())
+	{
+		SlideAlongSurface(Delta, 1.f - Hit.Time, Hit.Normal, Hit, true);
+	}
+
+	UpdateComponentVelocity();
 }

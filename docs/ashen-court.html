@@ -1,0 +1,651 @@
+<title>Ashen Court</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Old+Mincho:wght@400;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+  :root{
+    color-scheme: dark;
+    --ink:#0F1419;
+    --slate:#1A222B;
+    --slate-2:#232D38;
+    --line:#33414E;
+    --mist:#8494A1;
+    --bone:#E6E1D7;
+    --vermillion:#C4452F;
+    --gold:#C9A961;
+
+    --display:"Zen Old Mincho", "Hiragino Mincho ProN", Georgia, serif;
+    --body:"IBM Plex Sans", system-ui, -apple-system, sans-serif;
+    --mono:"IBM Plex Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+
+  body{
+    background:var(--ink);
+    color:var(--bone);
+    font-family:var(--body);
+    font-weight:300;
+    line-height:1.6;
+  }
+
+  .sheet{
+    max-width:1180px;
+    margin:0 auto;
+    padding-inline:20px;
+    padding-block:40px 72px;
+  }
+
+  .masthead{
+    border-top:2px solid var(--vermillion);
+    padding-top:20px;
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px 32px;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+  .masthead h1{
+    font-family:var(--display);
+    font-weight:700;
+    font-size:clamp(2.1rem,5.5vw,3.4rem);
+    line-height:1.05;
+    margin:0;
+    text-wrap:balance;
+    letter-spacing:.01em;
+  }
+  .masthead h1 .sub{
+    display:block;
+    font-family:var(--mono);
+    font-size:.72rem;
+    font-weight:400;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--vermillion);
+    margin-bottom:10px;
+  }
+  .meta{
+    font-family:var(--mono);
+    font-size:.72rem;
+    color:var(--mist);
+    text-align:right;
+    line-height:1.9;
+  }
+  .meta b{color:var(--bone);font-weight:500;}
+
+  .thesis{
+    font-family:var(--display);
+    font-size:clamp(1.05rem,2.3vw,1.35rem);
+    line-height:1.55;
+    color:var(--bone);
+    max-width:62ch;
+    margin:28px 0 0;
+    padding-left:18px;
+    border-left:1px solid var(--gold);
+  }
+
+  .band{margin-top:56px;}
+  .band-title{
+    font-family:var(--mono);
+    font-size:.68rem;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--mist);
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin:0 0 20px;
+  }
+  .band-title::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:var(--line);
+  }
+
+  .cols{display:grid;gap:24px;}
+  @media (min-width:860px){
+    .cols.two{grid-template-columns:1fr 1fr;}
+    .cols.spec{grid-template-columns:1.35fr 1fr;}
+  }
+
+  .panel{
+    background:var(--slate);
+    border:1px solid var(--line);
+    padding:20px;
+  }
+  .panel h3{
+    font-family:var(--mono);
+    font-size:.68rem;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--gold);
+    margin:0 0 14px;
+    font-weight:500;
+  }
+
+  .spec-list{list-style:none;margin:0;padding:0;display:grid;gap:11px;}
+  .spec-list li{
+    display:grid;
+    grid-template-columns:118px 1fr;
+    gap:14px;
+    font-size:.84rem;
+    align-items:baseline;
+  }
+  .spec-list .k{
+    font-family:var(--mono);
+    font-size:.72rem;
+    color:var(--mist);
+    letter-spacing:.04em;
+  }
+  .spec-list .v{color:var(--bone);}
+  .spec-list .v em{color:var(--gold);font-style:normal;}
+
+  .brief p{margin:0 0 12px;font-size:.87rem;color:var(--bone);}
+  .brief p:last-child{margin-bottom:0;}
+  .refs{
+    list-style:none;margin:14px 0 0;padding:0;
+    display:grid;gap:8px;
+  }
+  .refs li{
+    font-family:var(--mono);
+    font-size:.73rem;
+    color:var(--bone);
+    padding-left:16px;
+    position:relative;
+  }
+  .refs li::before{
+    content:"\2014";
+    position:absolute;left:0;color:var(--vermillion);
+  }
+
+  .swatches{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px;}
+  .sw{width:62px;}
+  .sw .chip{height:44px;border:1px solid var(--line);}
+  .sw .hex{
+    font-family:var(--mono);font-size:.62rem;color:var(--mist);
+    display:block;margin-top:6px;letter-spacing:.02em;
+  }
+  .sw .nm{
+    font-family:var(--mono);font-size:.6rem;color:var(--bone);
+    display:block;text-transform:uppercase;letter-spacing:.08em;
+  }
+
+  /* image slots */
+  .slot{
+    position:relative;
+    background:
+      repeating-linear-gradient(45deg,#161D25 0 8px,#1A222B 8px 16px);
+    border:1px solid var(--line);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:14px;
+    overflow:hidden;
+  }
+  .slot img{width:100%;height:100%;object-fit:cover;display:block;}
+  .slot .ph{
+    font-family:var(--mono);
+    font-size:.64rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--mist);
+    line-height:1.8;
+  }
+  .slot .ph b{display:block;color:var(--gold);font-weight:500;letter-spacing:.14em;}
+
+  .hero-fig{margin:28px 0 0;}
+  .hero{aspect-ratio:21/9;}
+  @media (max-width:620px){.hero{aspect-ratio:16/10;}}
+  .hero-fig figcaption{
+    font-family:var(--mono);font-size:.66rem;color:var(--mist);
+    margin-top:9px;letter-spacing:.06em;
+  }
+  .hero img{object-position:center 38%;}
+
+  .grid-mood{
+    display:grid;gap:8px;margin-top:14px;
+    grid-template-columns:repeat(3,1fr);
+  }
+  .grid-mood .slot{aspect-ratio:1;}
+
+  .strip{
+    display:grid;gap:10px;margin-top:4px;
+    grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  }
+  .strip figure{margin:0;}
+  .strip .slot{aspect-ratio:4/3;}
+  .strip figcaption{
+    font-family:var(--mono);font-size:.64rem;color:var(--mist);
+    margin-top:7px;letter-spacing:.06em;
+  }
+
+  .phase .slot{aspect-ratio:16/9;margin-bottom:12px;}
+
+  .draw-wrap{overflow-x:auto;}
+  svg{display:block;width:100%;height:auto;max-width:100%;}
+
+  .legend{
+    list-style:none;margin:16px 0 0;padding:0;
+    display:grid;gap:7px;
+  }
+  .legend li{
+    display:grid;grid-template-columns:22px 1fr;gap:10px;
+    font-size:.8rem;align-items:baseline;
+  }
+  .legend .num{
+    font-family:var(--mono);font-size:.7rem;color:var(--vermillion);
+    font-weight:500;
+  }
+  .legend .why{display:block;color:var(--mist);font-size:.75rem;}
+
+  .flow{
+    display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  }
+  .phase{
+    background:var(--slate);
+    border:1px solid var(--line);
+    border-top:2px solid var(--vermillion);
+    padding:16px;
+  }
+  .phase .pn{
+    font-family:var(--mono);font-size:.66rem;letter-spacing:.16em;
+    color:var(--vermillion);text-transform:uppercase;
+  }
+  .phase h4{
+    font-family:var(--display);font-size:1.05rem;font-weight:700;
+    margin:8px 0 8px;line-height:1.25;
+  }
+  .phase p{margin:0;font-size:.8rem;color:var(--mist);line-height:1.55;}
+  .phase .beat{
+    font-family:var(--mono);font-size:.68rem;color:var(--gold);
+    display:block;margin-top:10px;
+  }
+
+  .notes{
+    display:grid;gap:12px;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  }
+  .note-card{
+    border:1px solid var(--line);
+    background:var(--slate);
+    padding:16px;
+  }
+  .note-card h4{
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--gold);margin:0 0 10px;font-weight:500;
+  }
+  .note-card ul{margin:0;padding-left:16px;display:grid;gap:7px;}
+  .note-card li{font-size:.8rem;color:var(--bone);line-height:1.5;}
+  .note-card code{
+    font-family:var(--mono);font-size:.74rem;color:var(--gold);
+    background:var(--ink);padding:1px 5px;border:1px solid var(--line);
+  }
+
+  .decision{
+    margin-top:24px;
+    border:1px solid var(--vermillion);
+    background:linear-gradient(180deg,rgba(196,69,47,.09),transparent);
+    padding:20px;
+  }
+  .decision h3{
+    font-family:var(--display);font-size:1.1rem;font-weight:700;
+    margin:0 0 10px;color:var(--bone);
+  }
+  .decision p{margin:0 0 10px;font-size:.86rem;color:var(--bone);max-width:70ch;}
+  .decision p:last-child{margin-bottom:0;}
+  .decision strong{color:var(--gold);font-weight:500;}
+
+  .caption{margin:14px 0 0;font-size:.79rem;color:var(--mist);}
+
+  footer{
+    margin-top:56px;padding-top:18px;border-top:1px solid var(--line);
+    font-family:var(--mono);font-size:.68rem;color:var(--mist);
+    display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;}
+  }
+</style>
+
+<div class="sheet">
+
+  <header class="masthead">
+    <h1>
+      <span class="sub">Boss Arena &middot; Concept Sheet 01</span>
+      Ashen Court
+    </h1>
+    <div class="meta">
+      <div>PROJECT <b>SteelCadence</b></div>
+      <div>BUILDS AT <b>M6</b> &middot; INFORMS <b>M3</b></div>
+      <div>ENGINE <b>UE 5.7</b></div>
+      <div>STATUS <b>Draft</b></div>
+    </div>
+  </header>
+
+  <p class="thesis">
+    A small, flat, enclosed court. Every decision here serves one thing: keeping the
+    player and the boss inside deflect range, where the fight is about reading a tell
+    rather than managing distance.
+  </p>
+
+  <figure class="hero-fig">
+    <div class="slot hero" id="slot-hero">
+      <img src="/_blob/0b566594b12166b3742192d1557d04cf" alt="Moonlit stone courtyard at night: a tiered gatehouse beyond flagstone ground, full moon above, cold blue-grey light.">
+    </div>
+    <figcaption>Main view &mdash; tone reference. Cold single key, flagstone floor, enclosed court.</figcaption>
+  </figure>
+
+  <section class="band">
+    <h2 class="band-title">Arena specification</h2>
+    <div class="cols spec">
+
+      <div class="panel">
+        <h3>Dimensions &amp; rules</h3>
+        <ul class="spec-list">
+          <li><span class="k">Combat floor</span><span class="v">24 m diameter circle &mdash; <em>2400 uu</em></span></li>
+          <li><span class="k">Boss platform</span><span class="v">8 m circle, raised 2 m, centre</span></li>
+          <li><span class="k">Player scale</span><span class="v">180 cm mannequin reference</span></li>
+          <li><span class="k">Wall height</span><span class="v">6 m &mdash; camera never sees past the court</span></li>
+          <li><span class="k">Floor</span><span class="v">Dead flat. <em>No slopes.</em></span></li>
+          <li><span class="k">Ledges</span><span class="v">None in phase 1</span></li>
+          <li><span class="k">Cover</span><span class="v">Perimeter pillars only</span></li>
+          <li><span class="k">Entry</span><span class="v">Raised south corridor, 3 m above floor</span></li>
+        </ul>
+      </div>
+
+      <div class="panel brief">
+        <h3>Reference brief</h3>
+        <p>
+          Generated locally with SDXL (Juggernaut XL) on an RTX 2070 SUPER. These set the
+          tone target only. Anything that gets <em>built</em> still needs real reference,
+          because a painting can imply geometry that will not stand up.
+        </p>
+        <p class="caption">Tone board &mdash; six passes:</p>
+        <div class="grid-mood">
+          <div class="slot"><img src="/_blob/0b566594b12166b3742192d1557d04cf" alt="Moonlit castle courtyard"></div>
+          <div class="slot"><img src="/_blob/61ebc99721c736393670305c2f1e8a0e" alt="Temple rooftop at dusk"></div>
+          <div class="slot"><img src="/_blob/366d68e67bf70d37dd5a30c5f8c21214" alt="Fog lit by a shaft of moonlight"></div>
+          <div class="slot"><img src="/_blob/d53f75172041e5e5701850cce3b51d26" alt="Weathered granite with moss in the joints"></div>
+          <div class="slot"><img src="/_blob/cb50907b8a2f41c634c0d0ab30e3c757" alt="Raked gravel and flagstone ring pattern"></div>
+          <div class="slot"><img src="/_blob/ffe9a4beaa77153fc6dc30dba080b3d9" alt="Ash drifting in cold night air"></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="panel" style="margin-top:24px;">
+      <h3>Palette</h3>
+      <div class="swatches">
+        <div class="sw"><div class="chip" style="background:#0F1419"></div><span class="nm">Ink</span><span class="hex">#0F1419</span></div>
+        <div class="sw"><div class="chip" style="background:#1A222B"></div><span class="nm">Slate</span><span class="hex">#1A222B</span></div>
+        <div class="sw"><div class="chip" style="background:#3C4A55"></div><span class="nm">Stone</span><span class="hex">#3C4A55</span></div>
+        <div class="sw"><div class="chip" style="background:#8494A1"></div><span class="nm">Mist</span><span class="hex">#8494A1</span></div>
+        <div class="sw"><div class="chip" style="background:#E6E1D7"></div><span class="nm">Bone</span><span class="hex">#E6E1D7</span></div>
+        <div class="sw"><div class="chip" style="background:#C9A961"></div><span class="nm">Lantern</span><span class="hex">#C9A961</span></div>
+        <div class="sw"><div class="chip" style="background:#C4452F"></div><span class="nm">Peril</span><span class="hex">#C4452F</span></div>
+      </div>
+      <p class="caption">
+        Peril red appears nowhere in the environment. It is reserved entirely for the
+        unblockable-attack warning, so the player never has to separate signal from decor.
+      </p>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 class="band-title">Plan &amp; section</h2>
+    <div class="cols two">
+
+      <div class="panel">
+        <h3>Top-down &mdash; combat layout</h3>
+        <div class="draw-wrap">
+          <svg viewBox="0 0 400 400" role="img" aria-label="Top-down plan of a circular boss arena 24 metres across, with a raised central platform, five perimeter pillars, a collapsed north wall and a southern entry corridor.">
+            <rect x="0" y="0" width="400" height="400" fill="#0F1419"/>
+
+            <circle cx="200" cy="185" r="152" fill="none" stroke="#33414E" stroke-width="8"/>
+            <circle cx="200" cy="185" r="148" fill="#1A222B" stroke="#3C4A55" stroke-width="1"/>
+            <circle cx="200" cy="185" r="120" fill="none" stroke="#2A343E" stroke-width="1"/>
+            <circle cx="200" cy="185" r="92" fill="none" stroke="#2A343E" stroke-width="1"/>
+            <circle cx="200" cy="185" r="64" fill="none" stroke="#2A343E" stroke-width="1"/>
+
+            <circle cx="200" cy="185" r="50" fill="#232D38" stroke="#C9A961" stroke-width="1.5"/>
+            <circle cx="200" cy="185" r="9" fill="#C4452F"/>
+
+            <g fill="#3C4A55" stroke="#8494A1" stroke-width="1">
+              <circle cx="200" cy="52"  r="11"/>
+              <circle cx="315" cy="118" r="11"/>
+              <circle cx="315" cy="252" r="11"/>
+              <circle cx="85"  cy="118" r="11"/>
+              <circle cx="85"  cy="252" r="11"/>
+            </g>
+
+            <rect x="172" y="333" width="56" height="60" fill="#232D38" stroke="#3C4A55" stroke-width="1"/>
+            <path d="M178 337 H222" stroke="#C9A961" stroke-width="1.5" fill="none"/>
+            <polygon points="200,322 193,336 207,336" fill="#C9A961"/>
+
+            <path d="M 200 33 A 152 152 0 0 1 292 68" fill="none" stroke="#0F1419" stroke-width="9"/>
+            <path d="M 200 33 A 152 152 0 0 1 292 68" fill="none" stroke="#3C4A55" stroke-width="2" stroke-dasharray="7 6"/>
+
+            <g font-family="IBM Plex Mono, monospace" font-size="9" fill="#8494A1">
+              <line x1="48" y1="372" x2="123" y2="372" stroke="#8494A1" stroke-width="1"/>
+              <line x1="48" y1="368" x2="48" y2="376" stroke="#8494A1" stroke-width="1"/>
+              <line x1="123" y1="368" x2="123" y2="376" stroke="#8494A1" stroke-width="1"/>
+              <text x="48" y="388" fill="#8494A1">6 m / 600 uu</text>
+            </g>
+
+            <g font-family="IBM Plex Mono, monospace" font-size="11" font-weight="500" fill="#0F1419">
+              <circle cx="200" cy="160" r="9" fill="#C9A961"/><text x="200" y="164" text-anchor="middle" fill="#0F1419">1</text>
+              <circle cx="256" cy="228" r="9" fill="#C9A961"/><text x="256" y="232" text-anchor="middle" fill="#0F1419">2</text>
+              <circle cx="315" cy="118" r="9" fill="#C9A961"/><text x="315" y="122" text-anchor="middle" fill="#0F1419">3</text>
+              <circle cx="246" cy="52"  r="9" fill="#C9A961"/><text x="246" y="56"  text-anchor="middle" fill="#0F1419">4</text>
+              <circle cx="200" cy="360" r="9" fill="#C9A961"/><text x="200" y="364" text-anchor="middle" fill="#0F1419">5</text>
+              <circle cx="70"  cy="185" r="9" fill="#C9A961"/><text x="70"  y="189" text-anchor="middle" fill="#0F1419">6</text>
+            </g>
+          </svg>
+        </div>
+
+        <ul class="legend">
+          <li><span class="num">1</span><span>Boss platform &mdash; 8 m, raised 2 m
+            <span class="why">Readable silhouette against the sky on approach.</span></span></li>
+          <li><span class="num">2</span><span>Combat floor &mdash; 24 m, flat
+            <span class="why">Two dash lengths across. Small enough that retreating solves nothing.</span></span></li>
+          <li><span class="num">3</span><span>Perimeter pillars &times;5
+            <span class="why">At the edge only. They never break line of sight mid-exchange.</span></span></li>
+          <li><span class="num">4</span><span>Collapsed north wall
+            <span class="why">The one sightline out. Moonlight enters here.</span></span></li>
+          <li><span class="num">5</span><span>Player entry, 3 m above floor
+            <span class="why">Forces a look at the boss before committing.</span></span></li>
+          <li><span class="num">6</span><span>Ring boundary, no drop
+            <span class="why">Falling deaths punish the camera, not timing. Not in this fight.</span></span></li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Section &mdash; scale &amp; sightlines</h3>
+        <div class="draw-wrap">
+          <svg viewBox="0 0 400 400" role="img" aria-label="Side section showing 6 metre walls, a 2 metre raised boss platform, a 1.8 metre player figure for scale, the 3 metre entry corridor and the moonlight key direction.">
+            <rect x="0" y="0" width="400" height="400" fill="#0F1419"/>
+
+            <g stroke="#232D38" stroke-width="1" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8494A1">
+              <line x1="52" y1="300" x2="372" y2="300"/><text x="14" y="303" fill="#8494A1">0 m</text>
+              <line x1="52" y1="255" x2="372" y2="255"/><text x="14" y="258" fill="#8494A1">2 m</text>
+              <line x1="52" y1="210" x2="372" y2="210"/><text x="14" y="213" fill="#8494A1">4 m</text>
+              <line x1="52" y1="165" x2="372" y2="165"/><text x="14" y="168" fill="#8494A1">6 m</text>
+              <line x1="52" y1="120" x2="372" y2="120"/><text x="14" y="123" fill="#8494A1">8 m</text>
+            </g>
+
+            <rect x="52" y="300" width="320" height="52" fill="#1A222B" stroke="#33414E" stroke-width="1"/>
+            <rect x="52" y="165" width="20" height="135" fill="#3C4A55" stroke="#33414E" stroke-width="1"/>
+            <rect x="352" y="165" width="20" height="135" fill="#3C4A55" stroke="#33414E" stroke-width="1"/>
+            <line x1="72" y1="300" x2="352" y2="300" stroke="#8494A1" stroke-width="2"/>
+
+            <rect x="166" y="255" width="92" height="45" fill="#232D38" stroke="#C9A961" stroke-width="1.5"/>
+
+            <g fill="#C4452F">
+              <rect x="205" y="215" width="12" height="40" rx="2"/>
+              <circle cx="211" cy="209" r="7"/>
+            </g>
+            <text x="211" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#C4452F">boss</text>
+
+            <g fill="#E6E1D7">
+              <rect x="112" y="272" width="9" height="28" rx="2"/>
+              <circle cx="116" cy="267" r="5.5"/>
+            </g>
+            <text x="116" y="254" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#E6E1D7">1.8 m</text>
+
+            <rect x="300" y="232" width="52" height="16" fill="#232D38" stroke="#3C4A55" stroke-width="1"/>
+            <text x="326" y="226" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" fill="#C9A961">entry +3 m</text>
+
+            <path d="M 62 44 L 140 300" stroke="#C9A961" stroke-width="1" stroke-dasharray="4 7" opacity="0.65" fill="none"/>
+            <path d="M 96 44 L 174 300" stroke="#C9A961" stroke-width="1" stroke-dasharray="4 7" opacity="0.45" fill="none"/>
+            <text x="80" y="36" font-family="IBM Plex Mono, monospace" font-size="9" fill="#C9A961">key light</text>
+
+            <g stroke="#8494A1" stroke-width="1" font-family="IBM Plex Mono, monospace" font-size="9" fill="#8494A1">
+              <line x1="72" y1="372" x2="352" y2="372"/>
+              <line x1="72" y1="367" x2="72" y2="377"/>
+              <line x1="352" y1="367" x2="352" y2="377"/>
+              <text x="212" y="388" text-anchor="middle" fill="#8494A1">24 m / 2400 uu</text>
+            </g>
+          </svg>
+        </div>
+
+        <ul class="legend">
+          <li><span class="num">A</span><span>6 m walls
+            <span class="why">Tall enough that a locked-on camera never escapes the court.</span></span></li>
+          <li><span class="num">B</span><span>2 m platform
+            <span class="why">One dash-height. Readable, not a traversal puzzle.</span></span></li>
+          <li><span class="num">C</span><span>Single key through the broken wall
+            <span class="why">One hard shadow direction keeps attack tells legible.</span></span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 class="band-title">Details &amp; elements</h2>
+    <figure class="hero-fig">
+      <div class="slot" style="aspect-ratio:16/9;">
+        <img src="/_blob/d96c111897cc5f550a87ef47263addd8" alt="Blender viewport render of the courtyard blockout: a two-tiered keep roof at right, a hipped hall roof at left, stone lanterns and the perimeter wall.">
+      </div>
+      <figcaption>Blockout &mdash; keep and hall roofs, ridge beams, upswept corner eaves, lanterns for scale. Generated by <code>Tools/Blender/generate_level.py</code>.</figcaption>
+    </figure>
+
+    <div class="strip" style="margin-top:20px;">
+      <figure>
+        <div class="slot"><img src="/_blob/b0b615c659d6c329e63a908aeb1615f5" alt="Three-quarter view of the whole courtyard blockout: keep, two halls, perimeter wall, gate and lanterns."></div>
+        <figcaption>Whole court, three-quarter</figcaption>
+      </figure>
+      <figure>
+        <div class="slot"><img src="/_blob/75112a1f09da0855c1cee73ba1c7c9d2" alt="Ground-level view through the south gatehouse: steps rising between the gate posts, keep beyond, halls flanking."></div>
+        <figcaption>Approach &mdash; player eye level at the gate</figcaption>
+      </figure>
+      <figure>
+        <div class="slot"><img src="/_blob/3cec38a0fae9a7a19c48fb7cbd737617" alt="Outside corner of the perimeter wall, two runs converging, roofs rising behind."></div>
+        <figcaption>Perimeter wall, outside corner</figcaption>
+      </figure>
+    </div>
+    <p class="caption">
+      Renders of the blockout, not concept art &mdash; these document what is actually
+      built. Blender: <em>View &rarr; Viewport Render Image</em>, then
+      <em>Image &rarr; Save As</em>.
+    </p>
+  </section>
+
+  <section class="band">
+    <h2 class="band-title">Combat flow</h2>
+    <div class="flow">
+      <div class="phase">
+        <span class="pn">Beat 01</span>
+        <h4>Approach</h4>
+        <p>Player enters on the raised south corridor. The boss is already visible, still, centre platform. No music.</p>
+        <span class="beat">~20 s &middot; no input pressure</span>
+      </div>
+      <div class="phase">
+        <span class="pn">Beat 02</span>
+        <h4>Opening</h4>
+        <p>Optional stealth deathblow from the corridor drop removes one posture bar. Otherwise the boss descends and phase 1 begins.</p>
+        <span class="beat">branch &middot; rewards patience</span>
+      </div>
+      <div class="phase">
+        <span class="pn">Beat 03</span>
+        <h4>Phase 1</h4>
+        <p>Deflect economy. Slow, readable strings with clear tells. Teaches the rhythm before demanding it.</p>
+        <span class="beat">posture 0 &rarr; 100</span>
+      </div>
+      <div class="phase">
+        <span class="pn">Beat 04</span>
+        <h4>Phase 2</h4>
+        <p>Posture resets. Perilous attacks enter the moveset. Lanterns gutter out, the key light drops, and peril red becomes the only saturated colour on screen.</p>
+        <span class="beat">moveset swap &middot; lighting shift</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2 class="band-title">Build notes</h2>
+    <div class="notes">
+
+      <div class="note-card">
+        <h4>Blender script scope</h4>
+        <ul>
+          <li>Floor disc, wall ring, platform &mdash; parametric radius and height</li>
+          <li>Pillar array on a radius, count as a parameter</li>
+          <li>Emit <code>UCX_</code> hulls in the same pass</li>
+          <li>Export in cm &mdash; Blender metres &times; 100</li>
+          <li>Naming: <code>SM_Arena_Floor</code>, <code>UCX_SM_Arena_Floor_01</code></li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <h4>Do not script</h4>
+        <ul>
+          <li>Rubble, moss, decals &mdash; set dressing by hand or Megascans</li>
+          <li>Anything organic</li>
+          <li>Material assignment &mdash; done in UE</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <h4>Lighting</h4>
+        <ul>
+          <li>One Directional Light as moon, through the north break</li>
+          <li>Sky Light for ambient bounce only</li>
+          <li>Exponential Height Fog &mdash; largest effect per minute spent</li>
+          <li>Post Process: desaturate, lift blacks slightly, cool the mids</li>
+          <li>Phase 2 drops the key by roughly 40%</li>
+        </ul>
+      </div>
+
+      <div class="note-card">
+        <h4>Collision</h4>
+        <ul>
+          <li>Floor: single box</li>
+          <li>Walls: one box per segment, not per mesh</li>
+          <li>Pillars: capsule</li>
+          <li>Invisible blocking volume on the ring &mdash; geometry should never be the boundary</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="decision">
+      <h3>The constraint driving every choice above</h3>
+      <p>
+        Deflect combat is a conversation at arm's length. The moment the player can run,
+        hide behind a pillar, or fall off an edge, the fight stops being about reading the
+        boss and starts being about managing the camera and the floor.
+      </p>
+      <p>
+        So the arena is <strong>small, flat, enclosed, and evenly lit</strong>. Those four
+        properties are not art direction. They are combat design, and they should survive
+        any later visual pass.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <span>Ashen Court &middot; Concept Sheet 01 &middot; Draft</span>
+    <span>SteelCadence &mdash; builds at M6, informs M3</span>
+  </footer>
+
+</div>
